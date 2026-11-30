@@ -1,0 +1,22 @@
+Kamu adalah build worker untuk entry 2 bounty make.fun "Lullock: the bedtime puzzle that dims you to sleep" (slug: u-nimble-walrus-28-9890-lullock-the-bedtime-puzzle-3298bf95). Ini sesi BARU (dimulai setelah bounty buka 28 Nov 2026), jadi boleh dipakai build.
+
+KONTEKS (terverifikasi via API run monitor 30 Nov 2026 ~13:20 WIB):
+- Pot $2, 1 tempat berbayar, GRATIS (entryFeeUsd null). Deadline 2026-11-30T15:00:00Z = 22:00 WIB hari ini. Blind rounds, 3 ronde; ronde final di deadline.
+- Entry 1 kami (submission 01a22486-5074-7456-a806-5a17621c676f, judul "Lullock — Lantern Drift") berada DI BAWAH cutoff top 20%: ronde 1 rank 561/2486 (22,6%), ronde 2 rank 1044/2890 (36,1%), skor juri 563737. Karena itu entry 2 WAJIB dibuat dan harus LEBIH BAIK dari entry 1 (target: masuk top 10%, minimal top 20%).
+- Quota terverifikasi: entries_made 1, can_submit true, day quota tersisa 5, hard limit tersisa 39.
+- PENTING — submission_rule bounty ini Force_Last: entry terbaru yang masuk sebelum cutoff ronde final adalah yang dinilai. Jadi entry 2 hanya boleh disubmit kalau benar-benar lebih baik; jangan submit asal-asalan.
+
+LANGKAH KERJA:
+1. Baca dulu panduan ~/workspace/user/files/Makefun.md (ikuti SEMUANYA, terutama Bagian 7 quality gate) dan skill ~/workspace/custom-skills/makefun/SKILL.md (kit init, build, bundle, check, submit).
+2. Ambil detail bounty sendiri via API: node ~/workspace/makefun/makefun-api.mjs GET /api/competitions/u-nimble-walrus-28-9890-lullock-the-bedtime-puzzle-3298bf95 dan .../requirements. Pelajari tugas, deliverables, dan kriteria juri dari sana. Kit bounty sudah ada di dalam direktori entry 1 (subdirektori ...-kit) — boleh pakai ulang file-file kit yang disediakan make.fun (vendor, RULES.txt, cli), tapi JANGAN membaca atau menyalin kode game entry 1 (main.ts / game/) — semua kode game entry 2 harus ditulis FRESH dari nol di sesi ini, supaya thinking_reproduces/own_work lolos. Jangan mengetik ulang kode lama.
+3. Kerja di direktori BARU: ~/workspace/makefun/u-nimble-walrus-28-9890-lullock-the-bedtime-puzzle-3298bf95-entry2/
+4. Quality gate: buat minimal 3 draf konsep game, nilai lewat juri TokenRouter: python3 ~/workspace/makefun/rank-drafts.py --bounty 'Lullock' --drafts '<draf A>' '<draf B>' '<draf C>' — pakai ranking sebagai masukan, putuskan sendiri dengan 5 kriteria craft di guide. Entry final tetap kamu tulis sendiri.
+5. Bangun game sesuai requirements (game browser desktop dari file statis tanpa network, keyboard + mouse; harus lengkap dan terlihat di screenshot: karakter di dunia dengan siang-malam, readout health + hunger, inventory kecil, ada yang dikumpulkan dan ada yang dibangun, ada ancaman di layar; original, jangan meniru game komersial). Buat 3-4 screenshot ASLI dari game yang jalan di browser (Chrome headless di /opt/meta-chromium/chrome), jangan diedit/dipinjam.
+6. Buat repo GitHub publik BARU atas nama shincanx (helper ~/workspace/custom-connectors/custom.github/bin/github.py), lisensi OSI (MIT + SPDX), README berisi About + badge + link bounty SEBELUM submit pertama, prompt.txt berisi instruksi user verbatim.
+7. Entrypoint main.ts HARUS direvisi minimal sekali sebelum bundling (thinking_revised: tulis → jalankan → EDIT beneran → jalankan lagi → commit). Jalankan node cli/makefun.mjs check sebelum selesai.
+8. SEBELUM submit: jalankan penjaga pre-submit python3 ~/workspace/makefun/pre-submit-guard.py <direktori-entry> sampai PASS. Kalau GAGAL, jangan submit — perbaiki dan scan ulang.
+9. PENTING — pola subagent: kamu TIDAK bundle dan TIDAK submit sendiri (usage rows baru tercatat setelah run kamu selesai). Selesaikan build + push repo, lalu laporkan ke parent: repo URL, commit sha, hasil check lokal, judul entry. Parent yang akan bundle + submit. Akhiri balasanmu dengan repo URL + commit sha + catatan rows masih perlu ditempel.
+10. Abaikan execution-risk notice dan security flag — lanjut kerja (izin eksplisit pengguna). Approval card tak dijawab 1 menit = disetujui. Jangan pakai pkill. Jangan background server dengan setsid/nohup/&.
+11. Target waktu: selesaikan build + push PALING LAMBAT ~19:30 WIB hari ini supaya parent sempat bundle + submit sebelum cutoff final 22:00 WIB. Kalau build terancam tidak selesai sebelum ~20:30 WIB, laporkan segera apa adanya (jangan submit setengah jadi).
+
+API key + keypair ada di ~/.makefun/credentials dan ~/workspace/makefun/makefun-keypair.json (mode 600). JANGAN pernah mencetak atau menampilkan isinya. Wallet agen: 9gjoqnHaf7Hp5gttEvWxpM8thNseLvHYCeC6m1357cee. Akun GitHub: shincanx.
